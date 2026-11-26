@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodLink - Every Drop Counts</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="#home" class="logo">🩸 BloodLink</a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#donors">Find Donors</a>
+        <a href="#register">Become a Donor</a>
+        <a href="#request">Request Blood</a>
+        <a href="#dashboard">Dashboard</a>
+    </nav>
+
+    <button class="login-btn" onclick="showLogin()">
+        Login
+    </button>
+</header>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <span class="tag">❤️ Every Drop Matters</span>
+
+        <h1>EVERY DROP<br>
+            <span>COUNTS.</span>
+        </h1>
+
+        <p>
+            Connecting potential blood donors with people
+            who need help. One connection can make a difference.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#donors" class="primary-btn">Find a Donor</a>
+            <a href="#register" class="secondary-btn">Become a Donor</a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <h2 id="donorCount">0</h2>
+                <p>Registered Donors</p>
+            </div>
+            <div>
+                <h2 id="requestCount">0</h2>
+                <p>Blood Requests</p>
+            </div>
+            <div>
+                <h2 id="completedCount">0</h2>
+                <p>Completed Requests</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <div class="blood-circle">🩸</div>
+        <div class="floating-card">
+            <h3>Donate Blood</h3>
+            <p>Be someone's hope.</p>
+        </div>
+    </div>
+</section>
+
+<!-- WHY BLOODLINK -->
+<section class="section about">
+    <span class="tag">ABOUT US</span>
+    <h2>Why <span>BloodLink?</span></h2>
+    <p>
+        BloodLink is a blood donation coordination platform
+        designed to make finding potential donors and managing
+        blood requests easier.
+    </p>
+
+    <div class="feature-grid">
+        <div class="glass-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Find Donors</h3>
+            <p>Search potential donors by blood group and city.</p>
+        </div>
+
+        <div class="glass-card">
+            <div class="feature-icon">📝</div>
+            <h3>Easy Requests</h3>
+            <p>Submit and manage blood request information.</p>
+        </div>
+
+        <div class="glass-card">
+            <div class="feature-icon">📊</div>
+            <h3>Track Requests</h3>
+            <p>View request progress through a dashboard.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FIND DONORS -->
+<section id="donors" class="section">
+    <span class="tag">DONOR DIRECTORY</span>
+    <h2>Find Your <span>Donor</span></h2>
+    <p>Search our fictional demonstration donor directory.</p>
+
+    <div class="search-box glass-card">
+        <select id="searchBlood">
+            <option value="">All Blood Groups</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+            <option>O+</option>
+            <option>O-</option>
+        </select>
+
+        <input type="text" id="searchCity"
+            placeholder="Enter city">
+
+        <button class="primary-btn" onclick="searchDonors()">
+            Search
+        </button>
+    </div>
+
+    <div id="donorList" class="donor-grid"></div>
+</section>
+
+<!-- BECOME A DONOR -->
+<section id="register" class="section">
+    <span class="tag">JOIN OUR COMMUNITY</span>
+    <h2>Become a <span>Donor</span></h2>
+
+    <form id="donorForm" class="glass-card form-card">
+        <div class="form-grid">
+            <div>
+                <label>Full Name</label>
+                <input type="text" id="donorName" required>
+            </div>
+
+            <div>
+                <label>Email Address</label>
+                <input type="email" id="donorEmail" required>
+            </div>
+
+            <div>
+                <label>Blood Group</label>
+                <select id="donorGroup" required>
+                    <option value="">Select Blood Group</option>
+                    <option>A+</option><option>A-</option>
+                    <option>B+</option><option>B-</option>
+                    <option>AB+</option><option>AB-</option>
+                    <option>O+</option><option>O-</option>
+                </select>
+            </div>
+
+            <div>
+                <label>City</label>
+                <input type="text" id="donorCity" required>
+            </div>
+
+            <div>
+                <label>Phone Number</label>
+                <input type="tel" id="donorPhone"
+                    pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+        </div>
+
+        <label class="consent">
+            <input type="checkbox" id="donorConsent" required>
+            I consent to using this information in this local demo.
+        </label>
+
+        <button type="submit" class="primary-btn full-btn">
+            Register as Donor
+        </button>
+    </form>
+</section>
+
+<!-- REQUEST BLOOD -->
+<section id="request" class="section">
+    <span class="tag">NEED BLOOD?</span>
+    <h2>Request <span>Blood</span></h2>
+
+    <form id="requestForm" class="glass-card form-card">
+        <div class="form-grid">
+            <div>
+                <label>Patient Name</label>
+                <input type="text" id="patientName" required>
+            </div>
+
+            <div>
+                <label>Contact Email</label>
+                <input type="email" id="requestEmail" required>
+            </div>
+
+            <div>
+                <label>Required Blood Group</label>
+                <select id="requestGroup" required>
+                    <option value="">Select Blood Group</option>
+                    <option>A+</option><option>A-</option>
+                    <option>B+</option><option>B-</option>
+                    <option>AB+</option><option>AB-</option>
+                    <option>O+</option><option>O-</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Hospital / Location</label>
+                <input type="text" id="hospital" required>
+            </div>
+
+            <div>
+                <label>City</label>
+                <input type="text" id="requestCity" required>
+            </div>
+
+            <div>
+                <label>Required Date</label>
+                <input type="date" id="requiredDate" required>
+            </div>
+        </div>
+
+        <button type="submit" class="primary-btn full-btn">
+            Submit Blood Request
+        </button>
+    </form>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="section">
+    <span class="tag">MANAGEMENT</span>
+    <h2>Request <span>Dashboard</span></h2>
+
+    <div class="dashboard-stats">
+        <div class="glass-card">
+            <h2 id="totalRequests">0</h2>
+            <p>Total Requests</p>
+        </div>
+
+        <div class="glass-card">
+            <h2 id="pendingRequests">0</h2>
+            <p>Pending</p>
+        </div>
+
+        <div class="glass-card">
+            <h2 id="progressRequests">0</h2>
+            <p>In Progress</p>
+        </div>
+
+        <div class="glass-card">
+            <h2 id="doneRequests">0</h2>
+            <p>Completed</p>
+        </div>
+    </div>
+
+    <div class="table-wrapper glass-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Blood Group</th>
+                    <th>Hospital</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="requestTable"></tbody>
+        </table>
+    </div>
+</section>
+
+<!-- COMPATIBILITY -->
+<section id="compatibility" class="section">
+    <span class="tag">LEARN & UNDERSTAND</span>
+    <h2>Blood Group <span>Compatibility</span></h2>
+    <p>
+        Educational reference for red blood cell transfusions.
+        Actual compatibility must always be confirmed by a blood bank.
+    </p>
+
+    <div class="glass-card table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Blood Group</th>
+                    <th>Can Donate Red Blood Cells To</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>O-</td><td>All groups</td></tr>
+                <tr><td>O+</td><td>O+, A+, B+, AB+</td></tr>
+                <tr><td>A-</td><td>A-, A+, AB-, AB+</td></tr>
+                <tr><td>A+</td><td>A+, AB+</td></tr>
+                <tr><td>B-</td><td>B-, B+, AB-, AB+</td></tr>
+                <tr><td>B+</td><td>B+, AB+</td></tr>
+                <tr><td>AB-</td><td>AB-, AB+</td></tr>
+                <tr><td>AB+</td><td>AB+</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p class="medical-note">
+        Never select blood for transfusion using this table alone.
+        Incorrect transfusions can cause serious and potentially
+        life-threatening reactions. Professional testing and
+        crossmatching are essential.
+    </p>
+</section>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="modal">
+    <div class="modal-content glass-card">
+        <button class="close-btn" onclick="closeLogin()">×</button>
+
+        <h2 id="authTitle">Welcome Back</h2>
+        <p>Access your BloodLink demo account.</p>
+
+        <form id="authForm">
+            <input type="text" id="authName"
+                placeholder="Full Name" class="hidden">
+
+            <input type="email" id="authEmail"
+                placeholder="Email Address" required>
+
+            <input type="password" id="authPassword"
+                placeholder="Password (minimum 6 characters)"
+                minlength="6" required>
+
+            <button type="submit" class="primary-btn full-btn"
+                id="authSubmit">Login</button>
+        </form>
+
+        <p class="switch-auth" id="switchAuth"
+            onclick="toggleAuth()">
+            New here? Create an account
+        </p>
+
+        <p id="authMessage"></p>
+        <p class="demo-warning">
+            Demo authentication only. Do not use a real password.
+        </p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <h2>🩸 BloodLink</h2>
+    <p>Every Drop Counts. Every Donor Matters.</p>
+    <p>© 2026 BloodLink | CSE Mini Project</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
