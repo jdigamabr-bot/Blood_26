@@ -1,0 +1,9 @@
+
+name = "bloodlink-api"
+main = "src/index.js"
+compatibility_date = "2026-11-26"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bloodlink-db"
+database_id = "b5f4d0e3-279a-4e73-b232-e3186c08aa24"
